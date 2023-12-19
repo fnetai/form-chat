@@ -1,0 +1,11 @@
+targets:
+  - name: npm
+    enabled: false
+    params:
+      name: "@flownet/chat"
+      version: 0.1.0
+  - name: gcs
+    enabled: true
+    params:
+      name: "@fnet/chat"
+      version: 0.1.1

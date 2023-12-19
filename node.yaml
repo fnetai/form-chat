@@ -1,0 +1,4 @@
+name: chat
+features:
+  form: true
+  css: true

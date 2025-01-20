@@ -3,10 +3,10 @@ import MessageBubble from "./MessageBubble";
 import { IoSparkles } from "react-icons/io5";
 import ReactMarkdown from "react-markdown";
 
-const BotMessage = ({ content }) => (
+const AIMessage = ({ content }) => (
   <MessageBubble isUser={false} avatar={<IoSparkles />}>
     <ReactMarkdown>{content}</ReactMarkdown>
   </MessageBubble>
 );
 
-export default BotMessage;
+export default AIMessage;

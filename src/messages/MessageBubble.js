@@ -12,7 +12,7 @@ const BubbleContainer = styled(Box)(({ isUser }) => ({
 const Bubble = styled(Box)(({ isUser }) => ({
   padding: "12px 16px",
   borderRadius: "4px",
-  backgroundColor: isUser ? "#ffffff" : "#f5f5f5",
+  backgroundColor: isUser ? "#f5f5f5" : "#ffffff",
   color: "black",
   marginLeft: isUser ? "0" : "8px",
   marginRight: isUser ? "8px" : "0",

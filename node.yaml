@@ -1,4 +1,12 @@
-name: chat
+name: form-chat
+
+ai::name: "@fnet/form-chat"
+
+s::repo.url: https://gitlab.com/fnetai/form-chat.git
+
 features:
-  form: true
+  cli: false
   css: true
+  app: false
+
+  t::dev::app: true

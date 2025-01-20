@@ -1,30 +1,12 @@
 import React from 'react';
 
-import '@chatscope/chat-ui-kit-styles/dist/default/styles.min.css';
-import { MainContainer, ChatContainer, MessageList, Message, MessageInput } from '@chatscope/chat-ui-kit-react';
+import Layout from "@fnet/react-layout-asya";
+import ChatUI from './chatui';
 
-export default () => {
+export default ({ chat, ...props } = {}) => {
   return (
-    <div style={{ position: "relative", height: "100%" }}>
-      <MainContainer>
-        <ChatContainer>
-          <MessageList>
-            <Message model={{
-              message: "Hi there 🙋‍♂️",
-              sentTime: "just now",
-              direction: "incoming",
-              sender: "Joe"
-            }} />
-            <Message model={{
-              message: "Hello my friend",
-              sentTime: "just now",
-              direction: "outgoing",
-              sender: "Me"
-            }} />
-          </MessageList>
-          <MessageInput placeholder="Type message here" />
-        </ChatContainer>
-      </MainContainer>
-    </div>
-  )
+    <Layout {...props} contentFlexGrow={1} contentOverflow="hidden" >
+      <ChatUI {...chat} />
+    </Layout>
+  );
 }

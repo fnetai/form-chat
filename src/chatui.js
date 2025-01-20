@@ -7,10 +7,12 @@ import { useChat } from "@ai-sdk/react";
 
 const ChatContainer = styled("div")(({ theme }) => ({
   height: "100%",
-  boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
+  // boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
   borderRadius: "4px",
   display: "flex",
   flexDirection: "column",
+  
+  boxSizing: "border-box",
 }));
 
 const ChatUI = (props) => {
@@ -44,7 +46,7 @@ const ChatUI = (props) => {
     <ChatContainer>
       <MessagesContainer id="messages-container">
         {messages.map((message, index) => (
-          <MessageRenderer key={index} message={message} />
+          <MessageRenderer key={index} message={message} index={index} />
         ))}
       </MessagesContainer>
       <InputArea

@@ -5,7 +5,7 @@ import Form from '../src';
 export default function App() {
   return (
     <Form
-      title="Deploy Wizard"
+      // title="Deploy Wizard"
       // progress={true}
       // description="Please provide the details for deploying your app."
       // controls={[

@@ -50,8 +50,10 @@ const Message = styled(Box)(({ isUser }) => ({
   // maxWidth: "70%",
   padding: "12px 16px",
   borderRadius: "4px",
-  backgroundColor: isUser ? "#1976d2" : "#f5f5f5",
-  color: isUser ? "white" : "black",
+  // backgroundColor: isUser ? "#1976d2" : "#f5f5f5",
+  backgroundColor: isUser ? "#ffffff" : "#f5f5f5",
+  // color: isUser ? "white" : "black",
+  color: "black",
   marginLeft: isUser ? "0" : "8px",
   marginRight: isUser ? "8px" : "0",
   boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
@@ -93,7 +95,7 @@ const ChatUI = (props) => {
 
   // Scroll to the bottom of the messages container whenever messages update
   useEffect(() => {
-    console.log('messages', messages);
+    // console.log('messages', messages);
     const container = document.getElementById("messages-container");
     if (container) {
       container.scrollTop = container.scrollHeight;

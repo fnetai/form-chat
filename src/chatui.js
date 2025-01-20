@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { Box, Typography, Avatar, TextField, Button, CircularProgress } from "@mui/material";
+import { Box, Typography, Avatar, TextField, Button } from "@mui/material";
 import { styled } from "@mui/system";
 import { FaUserCircle } from "react-icons/fa";
 import { IoSend, IoSparkles } from "react-icons/io5";
 import { useChat } from '@ai-sdk/react';
+import ReactMarkdown from "react-markdown";
 
 // Styled component for the chat container
 const ChatContainer = styled("div")(({ theme }) => ({
@@ -57,7 +58,8 @@ const Message = styled(Box)(({ isUser }) => ({
   marginLeft: isUser ? "0" : "8px",
   marginRight: isUser ? "8px" : "0",
   boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
-  wordBreak: "break-word"
+  wordBreak: "break-word",
+  fontSize: "calc(var(--font-size) * 0.5)",
 }));
 
 // Styled component for the input container
@@ -83,7 +85,7 @@ const ChatUI = (props) => {
     onFinish: props.onFinish,
     onError: props.onError,
   });
-  
+
   // Function to handle sending a user message
   const handleSendMessage = () => {
     setInput(newMessage); // Set the user's input message
@@ -123,7 +125,7 @@ const ChatUI = (props) => {
               {message.role === "user" ? <FaUserCircle /> : <IoSparkles />}
             </Avatar>
             <Message isUser={message.role === "user"}>
-              <Typography variant="body1">{message.content}</Typography>
+              <ReactMarkdown>{message.content}</ReactMarkdown>
             </Message>
           </MessageBubble>
         ))}

@@ -88,29 +88,48 @@ For detailed API documentation, visit `http://localhost:4000/help` when puppet-p
 
 ## Testing Strategies
 
-### 1. Simulating User Interactions
+### 1. Using Custom Data Attributes
+
+The Form Chat component includes custom data attributes (e.g., `data-testid`) on key elements to make testing more reliable. Always use these attributes in your selectors instead of relying on class names or DOM structure:
+
+```bash
+# Using data-testid attributes for reliable selection
+curl -X POST http://localhost:4000/api/execute -H "Content-Type: application/json" -d '{
+  "script": "document.querySelector(\"[data-testid=\\\"chat-input\\\"]\").value = \"Hello, AI!\"; document.querySelector(\"[data-testid=\\\"send-button\\\"]\").click();"
+}'
+```
+
+Common data-testid attributes in the Form Chat component:
+- `data-testid="messages-container"`: The container for all messages
+- `data-testid="chat-input"`: The input field for typing messages
+- `data-testid="send-button"`: The button to send messages
+- `data-testid="user-message"`: User message bubbles
+- `data-testid="ai-message"`: AI message bubbles
+- `data-testid="thinking-indicator"`: The indicator shown during AI thinking
+
+### 2. Simulating User Interactions
 
 You can simulate user interactions like typing and clicking:
 
 ```bash
 # Type in the input field and send a message
 curl -X POST http://localhost:4000/api/execute -H "Content-Type: application/json" -d '{
-  "script": "document.querySelector(\"input\").value = \"Hello, AI!\"; document.querySelector(\"button\").click();"
+  "script": "document.querySelector(\"[data-testid=\\\"chat-input\\\"]\").value = \"Hello, AI!\"; document.querySelector(\"[data-testid=\\\"send-button\\\"]\").click();"
 }'
 ```
 
-### 2. Verifying UI State
+### 3. Verifying UI State
 
 You can check the UI state by executing JavaScript:
 
 ```bash
 # Check if a message was added to the chat
 curl -X POST http://localhost:4000/api/execute -H "Content-Type: application/json" -d '{
-  "script": "document.querySelectorAll(\".message\").length"
+  "script": "document.querySelectorAll(\"[data-testid=\\\"user-message\\\"]\").length + document.querySelectorAll(\"[data-testid=\\\"ai-message\\\"]\").length"
 }'
 ```
 
-### 3. Visual Verification
+### 4. Visual Verification
 
 Take screenshots to verify the visual appearance:
 
@@ -119,7 +138,7 @@ Take screenshots to verify the visual appearance:
 curl http://localhost:4000/api/screenshot?save=true&filename=after-sending-message
 ```
 
-### 4. Monitoring Console Output
+### 5. Monitoring Console Output
 
 Check for errors or warnings in the console:
 
@@ -159,9 +178,9 @@ sleep 3  # Wait for browser to load
 # Run tests
 echo "Testing basic chat flow..."
 
-# Send a message
+# Send a message using data-testid attributes
 curl -X POST http://localhost:$FREE_PORT/api/execute -H "Content-Type: application/json" -d '{
-  "script": "document.querySelector(\"input\").value = \"Hello, AI!\"; document.querySelector(\"button\").click();"
+  "script": "document.querySelector(\"[data-testid=\\\"chat-input\\\"]\").value = \"Hello, AI!\"; document.querySelector(\"[data-testid=\\\"send-button\\\"]\").click();"
 }'
 
 sleep 2  # Wait for response
@@ -169,9 +188,9 @@ sleep 2  # Wait for response
 # Take a screenshot
 curl http://localhost:$FREE_PORT/api/screenshot?save=true&filename=chat-flow-test
 
-# Verify message count
+# Verify message count using data-testid attributes
 MESSAGE_COUNT=$(curl -s -X POST http://localhost:$FREE_PORT/api/execute -H "Content-Type: application/json" -d '{
-  "script": "document.querySelectorAll(\".message\").length"
+  "script": "document.querySelectorAll(\"[data-testid=\\\"user-message\\\"]\").length + document.querySelectorAll(\"[data-testid=\\\"ai-message\\\"]\").length"
 }' | jq '.result')
 
 if [ "$MESSAGE_COUNT" -ge 2 ]; then

@@ -65,6 +65,15 @@ The component is designed to be:
 2. **Customizable**: Adaptable to match the host application's design
 3. **Configurable**: Options to control behavior and appearance
 
+### Automation Testing Support
+
+To ensure reliable automation testing, the component follows these principles:
+
+1. **Custom Data Attributes**: All important UI elements include custom data attributes (e.g., `data-testid="message-container"`) for stable test selectors
+2. **Consistent Attribute Naming**: Data attributes follow a consistent naming convention across the component
+3. **Stable DOM Structure**: The component maintains a stable DOM structure to prevent test breakage during UI changes
+4. **State Indicators**: UI states (loading, thinking, error) are reflected in data attributes for test verification
+
 ## Technical Requirements
 
 ### Dependencies

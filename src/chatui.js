@@ -44,13 +44,13 @@ const ChatUI = (props) => {
   }, [messages]);
 
   return (
-    <ChatContainer data-testid="chat-container">
-      <MessagesContainer id="messages-container" data-testid="messages-container">
+    <ChatContainer data-puppet-id="chat-container">
+      <MessagesContainer id="messages-container" data-puppet-id="messages-container">
         {messages.map((message, index) => (
           <MessageRenderer key={index} message={message} index={index} />
         ))}
         {isLoading && (
-          <Box sx={{ p: 2, textAlign: 'center' }} data-testid="loading-indicator">
+          <Box sx={{ p: 2, textAlign: 'center' }} data-puppet-id="loading-indicator">
             <div className="typing-indicator">
               <span></span>
               <span></span>

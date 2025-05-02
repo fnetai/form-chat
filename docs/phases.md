@@ -6,7 +6,7 @@ This document outlines the phased implementation approach for the Form Chat comp
 
 ### Objective
 
-Implement custom data attributes (data-testid) throughout the component to ensure reliable test automation.
+Implement custom data attributes (data-puppet-id) throughout the component to ensure reliable test automation.
 
 ### Implementation Approach
 
@@ -15,31 +15,31 @@ Implement custom data attributes (data-testid) throughout the component to ensur
 Follow these steps:
 
 1. Identify all key UI elements that need to be tested
-2. Create a consistent naming convention for data-testid attributes
-3. Add data-testid attributes to all important elements
+2. Create a consistent naming convention for data-puppet-id attributes
+3. Add data-puppet-id attributes to all important elements
 4. Create test utilities to demonstrate attribute usage
-5. Document the data-testid attributes for testing
+5. Document the data-puppet-id attributes for testing
 6. Verify attributes work with testing tools
 
 ### Checklist
 
 - [ ] Core Component Attributes
-  - [ ] Add data-testid="messages-container" to the messages container
-  - [ ] Add data-testid="chat-input" to the input field
-  - [ ] Add data-testid="send-button" to the send button
-  - [ ] Add data-testid="chat-container" to the main chat container
+  - [ ] Add data-puppet-id="messages-container" to the messages container
+  - [ ] Add data-puppet-id="chat-input" to the input field
+  - [ ] Add data-puppet-id="send-button" to the send button
+  - [ ] Add data-puppet-id="chat-container" to the main chat container
 - [ ] Message Attributes
-  - [ ] Add data-testid="user-message" to user message components
-  - [ ] Add data-testid="ai-message" to AI message components
-  - [ ] Add data-testid="message-timestamp" to message timestamps
-  - [ ] Add data-testid="message-avatar" to message avatars
+  - [ ] Add data-puppet-id="user-message" to user message components
+  - [ ] Add data-puppet-id="ai-message" to AI message components
+  - [ ] Add data-puppet-id="message-timestamp" to message timestamps
+  - [ ] Add data-puppet-id="message-avatar" to message avatars
 - [ ] State Indicators
-  - [ ] Add data-testid="loading-indicator" to loading states
-  - [ ] Add data-testid="error-message" to error messages
-  - [ ] Add data-testid="empty-state" to empty state
+  - [ ] Add data-puppet-id="loading-indicator" to loading states
+  - [ ] Add data-puppet-id="error-message" to error messages
+  - [ ] Add data-puppet-id="empty-state" to empty state
 - [ ] Testing
   - [ ] Create basic test script using puppet-page
-  - [ ] Verify all elements can be selected using data-testid attributes
+  - [ ] Verify all elements can be selected using data-puppet-id attributes
   - [ ] Document test examples in the testing guide
 
 ### Notes
@@ -51,7 +51,7 @@ Follow these steps:
 
 ### Testing with puppet-page
 
-To test the data-testid implementation, you can use the `puppet-page` tool to verify that all elements can be selected reliably.
+To test the data-puppet-id implementation, you can use the `puppet-page` tool to verify that all elements can be selected reliably.
 
 #### Setup
 
@@ -65,51 +65,11 @@ To test the data-testid implementation, you can use the `puppet-page` tool to ve
    fnode watch
    ```
 
-3. Launch puppet-page with a free port:
+3. Launch puppet-page with a free port and follow the instructions with http://localhost:4000/api/help:
    ```bash
    # Find a free port (4000 is used as an example)
    puppet-page --url http://localhost:3000/dist/app/esm --port 4000
    ```
-
-#### Testing Scenarios
-
-1. **Verify core component attributes**:
-   ```bash
-   # Check if all core elements have data-testid attributes
-   curl -X POST http://localhost:4000/api/execute -H "Content-Type: application/json" -d '{
-     "script": "const elements = { \
-       chatContainer: document.querySelector(\"[data-testid=\\\"chat-container\\\"]\"), \
-       messagesContainer: document.querySelector(\"[data-testid=\\\"messages-container\\\"]\"), \
-       chatInput: document.querySelector(\"[data-testid=\\\"chat-input\\\"]\"), \
-       sendButton: document.querySelector(\"[data-testid=\\\"send-button\\\"]\") \
-     }; \
-     return Object.entries(elements).map(([name, el]) => `${name}: ${el ? \\\"Found\\\" : \\\"Missing\\\"}`).join(\\\"\\n\\\");"
-   }'
-   ```
-
-2. **Test user interaction with data-testid**:
-   ```bash
-   # Send a message using data-testid selectors
-   curl -X POST http://localhost:4000/api/execute -H "Content-Type: application/json" -d '{
-     "script": "document.querySelector(\"[data-testid=\\\"chat-input\\\"]\").value = \"Test message\"; \
-     document.querySelector(\"[data-testid=\\\"send-button\\\"]\").click(); \
-     return \"Message sent\";"
-   }'
-   ```
-
-3. **Verify message attributes**:
-   ```bash
-   # Check if messages have proper data-testid attributes
-   curl -X POST http://localhost:4000/api/execute -H "Content-Type: application/json" -d '{
-     "script": "setTimeout(() => { \
-       const userMessages = document.querySelectorAll(\"[data-testid=\\\"user-message\\\"]\").length; \
-       const aiMessages = document.querySelectorAll(\"[data-testid=\\\"ai-message\\\"]\").length; \
-       console.log(`Found ${userMessages} user messages and ${aiMessages} AI messages`); \
-     }, 1000); return \"Checking messages...\";"
-   }'
-   ```
-
-For more detailed testing guidance, refer to the [Testing Guide](./testing-guide.md).
 
 ## Phase 2: Chain of Thought Processing
 

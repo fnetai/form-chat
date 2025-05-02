@@ -29,20 +29,20 @@ const Bubble = styled(Box)(({ className }) => {
 
 const MessageBubble = ({ isUser, avatar, children, ...props }) => {
   // Özel data özniteliklerini ayırıyoruz
-  const { 'data-testid': dataTestId } = props;
+  const { 'data-puppet-id': dataPuppetId } = props;
 
   return (
     <BubbleContainer
       className={isUser ? "user-bubble-container" : "ai-bubble-container"}
-      data-testid={dataTestId}
+      data-puppet-id={dataPuppetId}
       data-user={isUser ? "true" : "false"}
     >
-      <Avatar variant="rounded" sx={{ width: 32, height: 32 }} data-testid="message-avatar">
+      <Avatar variant="rounded" sx={{ width: 32, height: 32 }} data-puppet-id="message-avatar">
         {avatar}
       </Avatar>
       <Bubble
         className={isUser ? "user-bubble" : "ai-bubble"}
-        data-testid={isUser ? "user-bubble" : "ai-bubble"}
+        data-puppet-id={isUser ? "user-bubble" : "ai-bubble"}
         data-user={isUser ? "true" : "false"}
       >
         {children}

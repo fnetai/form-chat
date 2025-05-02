@@ -2,32 +2,51 @@ import React from "react";
 import { Box, Avatar } from "@mui/material";
 import { styled } from "@mui/system";
 
-const BubbleContainer = styled(Box)(({ isUser }) => ({
-  display: "flex",
-  alignItems: "flex-start",
-  marginBottom: "16px",
-  flexDirection: isUser ? "row-reverse" : "row",
-}));
+const BubbleContainer = styled(Box)(({ className }) => {
+  const isUserContainer = className === "user-bubble-container";
+  return {
+    display: "flex",
+    alignItems: "flex-start",
+    marginBottom: "16px",
+    flexDirection: isUserContainer ? "row-reverse" : "row",
+  };
+});
 
-const Bubble = styled(Box)(({ isUser }) => ({
-  padding: "12px 16px",
-  borderRadius: "4px",
-  backgroundColor: isUser ? "#f5f5f5" : "#ffffff",
-  color: "black",
-  marginLeft: isUser ? "0" : "8px",
-  marginRight: isUser ? "8px" : "0",
-  boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
-  wordBreak: "break-word",
-  fontSize: "calc(var(--font-size) * 0.5)",
-}));
+const Bubble = styled(Box)(({ className }) => {
+  const isUserBubble = className === "user-bubble";
+  return {
+    padding: "12px 16px",
+    borderRadius: "4px",
+    backgroundColor: isUserBubble ? "#f5f5f5" : "#ffffff",
+    color: "black",
+    marginLeft: isUserBubble ? "0" : "8px",
+    marginRight: isUserBubble ? "8px" : "0",
+    boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
+    wordBreak: "break-word",
+    fontSize: "calc(var(--font-size) * 0.5)",
+  };
+});
 
-const MessageBubble = ({ isUser, avatar, children }) => {
+const MessageBubble = ({ isUser, avatar, children, ...props }) => {
+  // Özel data özniteliklerini ayırıyoruz
+  const { 'data-testid': dataTestId } = props;
+
   return (
-    <BubbleContainer isUser={isUser}>
-      <Avatar variant="rounded" sx={{ width: 32, height: 32 }}>
+    <BubbleContainer
+      className={isUser ? "user-bubble-container" : "ai-bubble-container"}
+      data-testid={dataTestId}
+      data-user={isUser ? "true" : "false"}
+    >
+      <Avatar variant="rounded" sx={{ width: 32, height: 32 }} data-testid="message-avatar">
         {avatar}
       </Avatar>
-      <Bubble isUser={isUser}>{children}</Bubble>
+      <Bubble
+        className={isUser ? "user-bubble" : "ai-bubble"}
+        data-testid={isUser ? "user-bubble" : "ai-bubble"}
+        data-user={isUser ? "true" : "false"}
+      >
+        {children}
+      </Bubble>
     </BubbleContainer>
   );
 };

@@ -4,9 +4,17 @@ import AIMessage from "./AIMessage";
 
 const MessageRenderer = ({ message, index }) => {
   if (message.role === "user") {
-    return <UserMessage content={message.content} messageIndex={index} />;
+    return (
+      <div data-testid="message-item" data-role="user" data-index={index}>
+        <UserMessage content={message.content} messageIndex={index} />
+      </div>
+    );
   }
-  return <AIMessage content={message.content} messageIndex={index} />;
+  return (
+    <div data-testid="message-item" data-role="assistant" data-index={index}>
+      <AIMessage content={message.content} messageIndex={index} />
+    </div>
+  );
 };
 
 export default MessageRenderer;

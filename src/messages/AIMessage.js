@@ -4,7 +4,7 @@ import { IoSparkles } from "react-icons/io5";
 import ReactMarkdown from "react-markdown";
 
 const AIMessage = ({ content }) => (
-  <MessageBubble isUser={false} avatar={<IoSparkles />}>
+  <MessageBubble isUser={false} avatar={<IoSparkles />} data-testid="ai-message">
     <ReactMarkdown>{content}</ReactMarkdown>
   </MessageBubble>
 );

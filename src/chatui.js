@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { styled } from "@mui/system";
+import { Box } from "@mui/material";
 import MessagesContainer from "./messages/MessagesContainer";
 import MessageRenderer from "./messages/MessageRenderer";
 import InputArea from "./InputArea";
@@ -11,7 +12,7 @@ const ChatContainer = styled("div")(({ theme }) => ({
   borderRadius: "4px",
   display: "flex",
   flexDirection: "column",
-  
+
   boxSizing: "border-box",
 }));
 
@@ -43,11 +44,20 @@ const ChatUI = (props) => {
   }, [messages]);
 
   return (
-    <ChatContainer>
-      <MessagesContainer id="messages-container">
+    <ChatContainer data-testid="chat-container">
+      <MessagesContainer id="messages-container" data-testid="messages-container">
         {messages.map((message, index) => (
           <MessageRenderer key={index} message={message} index={index} />
         ))}
+        {isLoading && (
+          <Box sx={{ p: 2, textAlign: 'center' }} data-testid="loading-indicator">
+            <div className="typing-indicator">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </Box>
+        )}
       </MessagesContainer>
       <InputArea
         value={newMessage}

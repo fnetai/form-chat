@@ -2,7 +2,12 @@ import React from "react";
 import UserMessage from "./UserMessage";
 import AIMessage from "./AIMessage";
 
-const MessageRenderer = ({ message, index }) => {
+const MessageRenderer = ({ message, index, options = {} }) => {
+  // Add data attributes for thinking state if available
+  const thinkingAttributes = message.hasThinking
+    ? { 'data-has-thinking': 'true' }
+    : {};
+
   if (message.role === "user") {
     return (
       <div
@@ -16,6 +21,7 @@ const MessageRenderer = ({ message, index }) => {
       </div>
     );
   }
+
   return (
     <div
       data-puppet-id="message-item"
@@ -23,8 +29,13 @@ const MessageRenderer = ({ message, index }) => {
       data-index={index}
       data-puppet-tags="message ai assistant"
       data-puppet-selector=".ai-bubble"
+      {...thinkingAttributes}
     >
-      <AIMessage content={message.content} messageIndex={index} />
+      <AIMessage
+        content={message.content}
+        messageIndex={index}
+        options={options}
+      />
     </div>
   );
 };

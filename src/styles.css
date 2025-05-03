@@ -35,3 +35,39 @@
     opacity: 0.8;
   }
 }
+
+/* Thinking indicator styles */
+[data-puppet-id="thinking-indicator"] {
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Fade-in animation for thinking indicator */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-puppet-id="thinking-indicator"] {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Style for messages with thinking content */
+[data-has-thinking="true"] {
+  position: relative;
+}
+
+/* Add a subtle indicator for messages that had thinking content */
+[data-has-thinking="true"]::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: #e3f2fd;
+  border-radius: 2px;
+}

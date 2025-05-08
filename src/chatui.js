@@ -125,8 +125,8 @@ const ChatUI = (props) => {
   return (
     <ChatContainer
         data-puppet-id="chat-container"
-        data-puppet-tags="container main-component chat"
-        data-thinking={isThinkingActive ? "true" : "false"}>
+        data-thinking={isThinkingActive ? "true" : "false"}
+      >
       {/* Debug toggle for showing/hiding thinking content */}
       {debugMode && (
         <DebugToggle
@@ -138,8 +138,8 @@ const ChatUI = (props) => {
 
       <MessagesContainer
         id="messages-container"
-        data-puppet-id="messages-container"
-        data-puppet-tags="container messages scrollable">
+        className="messages-container"
+      >
         {processedMessages.map((message, index) => {
           // Determine content based on message type and debug settings
           let content = message.content;
@@ -175,7 +175,7 @@ const ChatUI = (props) => {
           <Box
             sx={{ p: 2, textAlign: 'center' }}
             data-puppet-id="loading-indicator"
-            data-puppet-tags="indicator loading state">
+          >
             <div className="typing-indicator">
               <span></span>
               <span></span>

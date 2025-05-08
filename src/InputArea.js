@@ -11,10 +11,10 @@ const InputContainer = styled(Box)({
 });
 
 const InputArea = ({ value, onChange, onSend }) => {
+  const isInputEmpty = !value.trim();
+
   return (
-    <InputContainer
-      data-puppet-id="input-container"
-      data-puppet-tags="container input form">
+    <InputContainer data-puppet-id="input-container">
       <TextField
         fullWidth
         variant="outlined"
@@ -25,19 +25,17 @@ const InputArea = ({ value, onChange, onSend }) => {
         size="small"
         autoComplete="off"
         inputProps={{
-          "data-puppet-id": "chat-input",
-          "data-puppet-tags": "input text message"
+          "data-puppet-id": "chat-input"
         }}
       />
       <Button
         variant="contained"
         color="primary"
         onClick={onSend}
-        disabled={!value.trim()}
+        disabled={isInputEmpty}
         sx={{ minWidth: "100px" }}
         endIcon={<IoSend />}
         data-puppet-id="send-button"
-        data-puppet-tags="button action primary"
       >
         Send
       </Button>

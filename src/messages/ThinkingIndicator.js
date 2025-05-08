@@ -17,12 +17,9 @@ const ThinkingContainer = styled(Box)(({ theme }) => ({
 
 const ThinkingIndicator = ({ visible = true }) => {
   if (!visible) return null;
-  
+
   return (
-    <ThinkingContainer
-      data-puppet-id="thinking-indicator"
-      data-puppet-tags="indicator thinking state"
-    >
+    <ThinkingContainer data-puppet-id="thinking-indicator">
       <div className="thinking-indicator">
         <span></span>
         <span></span>

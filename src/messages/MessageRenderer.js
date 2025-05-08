@@ -3,33 +3,25 @@ import UserMessage from "./UserMessage";
 import AIMessage from "./AIMessage";
 
 const MessageRenderer = ({ message, index, options = {} }) => {
-  // Add data attributes for thinking state if available
-  const thinkingAttributes = message.hasThinking
-    ? { 'data-has-thinking': 'true' }
-    : {};
+  // Sadece en kritik test özniteliklerini ekleyelim
+  const messageId = `${message.role}-message-${index}`;
 
   if (message.role === "user") {
     return (
-      <div
-        data-puppet-id="message-item"
-        data-role="user"
-        data-index={index}
-        data-puppet-tags="message user"
-        data-puppet-selector=".user-bubble"
-      >
+      <div data-puppet-id={messageId} data-puppet-tags="user message">
         <UserMessage content={message.content} messageIndex={index} />
       </div>
     );
   }
 
+  // AI mesajları için, thinking durumu önemli olabilir
+  const aiAttributes = message.hasThinking ? { "data-has-thinking": "true" } : {};
+
   return (
     <div
-      data-puppet-id="message-item"
-      data-role="assistant"
-      data-index={index}
-      data-puppet-tags="message ai assistant"
-      data-puppet-selector=".ai-bubble"
-      {...thinkingAttributes}
+      data-puppet-id={messageId}
+      data-puppet-tags="ai message"
+      {...aiAttributes}
     >
       <AIMessage
         content={message.content}

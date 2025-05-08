@@ -15,12 +15,9 @@ const DebugContainer = styled(Box)(({ theme }) => ({
 
 const DebugToggle = ({ showThinking, onToggle, visible = false }) => {
   if (!visible) return null;
-  
+
   return (
-    <DebugContainer
-      data-puppet-id="debug-toggle"
-      data-puppet-tags="debug toggle control"
-    >
+    <DebugContainer data-puppet-id="debug-toggle">
       <FormControlLabel
         control={
           <Switch

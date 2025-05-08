@@ -1,7 +1,8 @@
+import React from "react";
 import { styled } from "@mui/system";
 import { Box } from "@mui/material";
 
-const MessagesContainer = styled(Box)({
+const StyledBox = styled(Box)({
   flex: 1,
   overflow: "auto", // Enables both horizontal and vertical scrollbars
   padding: "10px",
@@ -22,6 +23,24 @@ const MessagesContainer = styled(Box)({
   },
   border: "1px solid rgba(0,0,0,0.23)",
   borderRadius: "4px",
+});
+
+const MessagesContainer = React.forwardRef((props, ref) => {
+  const { children, ...otherProps } = props;
+  const isEmpty = React.Children.count(children) === 0;
+
+  return (
+    <StyledBox
+      ref={ref}
+      data-puppet-id="messages-container"
+      data-puppet-tags="container messages scrollable conversation"
+      data-puppet-selector="[data-puppet-id^='user-message'], [data-puppet-id^='assistant-message']"
+      data-empty={isEmpty ? "true" : "false"}
+      {...otherProps}
+    >
+      {children}
+    </StyledBox>
+  );
 });
 
 export default MessagesContainer;

@@ -90,3 +90,4 @@ These improvements enhance the user experience by ensuring text is always readab
 
 - [Phase 003: Puppet-Page Attribute Implementation Improvements](./phase-003.md)
 - [Report: Responsive Font Size Implementation](../reports/responsive-font-size-implementation.md)
+- [Report: Markdown Font Size Fix](../reports/markdown-font-size-fix.md)

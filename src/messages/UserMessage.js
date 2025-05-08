@@ -1,6 +1,7 @@
 import React from "react";
 import MessageBubble from "./MessageBubble";
 import { FaUserCircle } from "react-icons/fa";
+import ReactMarkdown from "react-markdown";
 
 const UserMessage = ({ content }) => (
   <MessageBubble
@@ -9,7 +10,9 @@ const UserMessage = ({ content }) => (
     data-puppet-id="user-message"
     data-puppet-tags="message bubble user"
   >
-    {content}
+    <ReactMarkdown className="markdown-content">
+      {content}
+    </ReactMarkdown>
   </MessageBubble>
 );
 

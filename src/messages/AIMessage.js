@@ -16,7 +16,9 @@ const AIMessage = ({ content, options = {} }) => {
       data-puppet-tags="message bubble ai assistant"
       data-has-thinking={hasThinking ? "true" : "false"}
     >
-      <ReactMarkdown>{processedContent}</ReactMarkdown>
+      <ReactMarkdown className="markdown-content">
+        {processedContent}
+      </ReactMarkdown>
     </MessageBubble>
   );
 };

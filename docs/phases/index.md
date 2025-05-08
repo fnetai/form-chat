@@ -4,7 +4,4 @@ This document outlines the organic phased growth of @fnet/form-chat. Each phase 
 
 ## Available Phases
 
-- **[Phase 001: YOUR_FIRST_PHASE](./phase-001.md)** - Implementation of your first phase
-...
-
-*Note: This is a template file. Replace the placeholders with actual content relevant to your project. Phases can be either Implementation Phases or Knowledge Phases.*
+- **[Phase 001: Puppet-Page Integration Research](./phase-001.md)** - Research on puppet-page CLI tool integration with @fnet/form-chat

@@ -14,6 +14,7 @@
 - [Related phase if applicable]
 - [Related research if applicable]
 - [Related report if applicable]
+- [Related guide if applicable]
 - [Other relevant reference links if applicable]
 
 *Note: This is a template file. Replace the placeholders with actual content relevant to your fundamental. Keep it simple and focused on the essential information.*

@@ -19,6 +19,7 @@ For all users:
 - Follow **Phases** to see organic project growth
 - Check **Research Documents** for in-depth analysis
 - Review **Reports** for evaluations and assessments
+- Use **Guides** for quick, practical instructions
 
 ## Where to Go?
 
@@ -26,3 +27,4 @@ For all users:
 - **[Phases](./phases/index.md)** - Organic phased growth of @fnet/form-chat
 - **[Research Documents](./research/index.md)** - Outputs of Research Phases with detailed research findings and analysis
 - **[Reports](./reports/index.md)** - Project status, code quality, implementation reviews, security assessments, performance metrics, and other evaluation results
+- **[Guides](./guides/index.md)** - Quick, practical instructions for specific tasks

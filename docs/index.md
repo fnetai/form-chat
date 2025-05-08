@@ -1,0 +1,28 @@
+# [Project X] Documentation
+
+Welcome to the [Project X] documentation. This is your guide to understanding and using the [Project X] effectively.
+
+## How to Use This Documentation
+
+This documentation follows the **organic phased growth** approach. The structure is simple, focused, and interconnected.
+
+For AI agents:
+
+- Read this index document first
+- List section titles to get the documentation outline
+- Navigate to relevant sections based on your task
+- Use template files when creating new documentation
+
+For all users:
+
+- Start with **Fundamentals** for core building blocks
+- Follow **Phases** to see organic project growth
+- Check **Research Documents** for in-depth analysis
+- Review **Reports** for evaluations and assessments
+
+## Where to Go?
+
+- **[Fundamentals](./fundamentals/index.md)** - Core building blocks and foundational approaches of [Project X]
+- **[Phases](./phases/index.md)** - Organic phased growth of [Project X]
+- **[Research Documents](./research/index.md)** - Outputs of Research Phases with detailed research findings and analysis
+- **[Reports](./reports/index.md)** - Project status, code quality, implementation reviews, security assessments, performance metrics, and other evaluation results

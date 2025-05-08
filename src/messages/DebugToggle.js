@@ -10,7 +10,7 @@ const DebugContainer = styled(Box)(({ theme }) => ({
   backgroundColor: "#f5f5f5",
   borderRadius: "4px",
   marginBottom: "8px",
-  fontSize: "0.75rem",
+  fontSize: "var(--font-size-small)",
 }));
 
 const DebugToggle = ({ showThinking, onToggle, visible = false }) => {

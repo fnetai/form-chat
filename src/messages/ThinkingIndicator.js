@@ -12,7 +12,7 @@ const ThinkingContainer = styled(Box)(({ theme }) => ({
   color: "#3f51b5",
   margin: "8px 0",
   boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
-  fontSize: "0.875rem",
+  fontSize: "var(--font-size-small)",
 }));
 
 const ThinkingIndicator = ({ visible = true }) => {

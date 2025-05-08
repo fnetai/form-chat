@@ -23,7 +23,7 @@ const Bubble = styled(Box)(({ className }) => {
     marginRight: isUserBubble ? "8px" : "0",
     boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
     wordBreak: "break-word",
-    fontSize: "calc(var(--font-size) * 0.5)",
+    fontSize: "var(--message-font-size)",
   };
 });
 

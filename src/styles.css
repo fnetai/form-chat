@@ -1,3 +1,59 @@
+/* Font size variables for responsive design */
+:root {
+  /* Base font size - will be adjusted by media queries */
+  --base-font-size: 16px;
+
+  /* Font size scaling factors for different elements */
+  --font-scale-small: 0.875;
+  --font-scale-normal: 1;
+  --font-scale-large: 1.125;
+
+  /* Computed font sizes */
+  --font-size-small: calc(var(--base-font-size) * var(--font-scale-small));
+  --font-size-normal: calc(var(--base-font-size) * var(--font-scale-normal));
+  --font-size-large: calc(var(--base-font-size) * var(--font-scale-large));
+
+  /* Message bubble specific font size */
+  --message-font-size: var(--font-size-normal);
+}
+
+/* Media queries for responsive font sizes */
+/* Small mobile devices */
+@media screen and (max-width: 480px) {
+  :root {
+    --base-font-size: 14px;
+  }
+}
+
+/* Medium devices (tablets) */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  :root {
+    --base-font-size: 15px;
+  }
+}
+
+/* Large devices (desktops) */
+@media screen and (min-width: 769px) and (max-width: 1200px) {
+  :root {
+    --base-font-size: 16px;
+  }
+}
+
+/* Extra large devices */
+@media screen and (min-width: 1201px) {
+  :root {
+    --base-font-size: 17px;
+  }
+}
+
+/* High-resolution displays */
+@media screen and (min-resolution: 192dpi), screen and (min-resolution: 2dppx) {
+  :root {
+    /* Slightly reduce font size on high-res displays for better balance */
+    --base-font-size: calc(var(--base-font-size) * 0.95);
+  }
+}
+
 /* Typing indicator animation */
 .typing-indicator {
   display: inline-flex;

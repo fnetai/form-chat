@@ -12,10 +12,12 @@ A quick guide to debug your application using puppet-page.
    fnode watch
    ```
 
+   and get url from terminal output.
+
 3. Start puppet-page:
 
    ```bash
-   puppet-page --url http://localhost:<fnode-port> --port <free-port>
+   puppet-page --url <url> --port <free-port>
    ```
 
 4. Interact with your application via API:

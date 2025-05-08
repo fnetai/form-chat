@@ -1,6 +1,6 @@
-# [Project X] Documentation
+# @fnet/form-chat Documentation
 
-Welcome to the [Project X] documentation. This is your guide to understanding and using the [Project X] effectively.
+Welcome to the @fnet/form-chat documentation. This is your guide to understanding and using the @fnet/form-chat effectively.
 
 ## How to Use This Documentation
 
@@ -22,7 +22,7 @@ For all users:
 
 ## Where to Go?
 
-- **[Fundamentals](./fundamentals/index.md)** - Core building blocks and foundational approaches of [Project X]
-- **[Phases](./phases/index.md)** - Organic phased growth of [Project X]
+- **[Fundamentals](./fundamentals/index.md)** - Core building blocks and foundational approaches of @fnet/form-chat
+- **[Phases](./phases/index.md)** - Organic phased growth of @fnet/form-chat
 - **[Research Documents](./research/index.md)** - Outputs of Research Phases with detailed research findings and analysis
 - **[Reports](./reports/index.md)** - Project status, code quality, implementation reviews, security assessments, performance metrics, and other evaluation results

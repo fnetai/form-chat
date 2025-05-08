@@ -1,6 +1,6 @@
-# [Project X] Fundamentals
+# @fnet/form-chat Fundamentals
 
-Welcome to the [Project X] Fundamentals documentation. This section contains quick notes on the core building blocks and foundational approaches of [Project X].
+Welcome to the @fnet/form-chat Fundamentals documentation. This section contains quick notes on the core building blocks and foundational approaches of @fnet/form-chat.
 
 ## Available Fundamentals
 

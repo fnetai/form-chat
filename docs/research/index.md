@@ -1,6 +1,6 @@
-# [Project X] Research Documents
+# @fnet/form-chat Research Documents
 
-This section contains outputs of Knowledge Phases with detailed research findings and analysis related to [Project X].
+This section contains outputs of Knowledge Phases with detailed research findings and analysis related to @fnet/form-chat.
 
 ## Available Research Documents
 

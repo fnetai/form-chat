@@ -2,7 +2,7 @@
 
 ## Overview
 
-[Brief description of this report and its purpose in [Project X]]
+[Brief description of this report and its purpose in @fnet/form-chat]
 
 ## Details
 

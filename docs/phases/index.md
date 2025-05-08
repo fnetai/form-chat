@@ -1,6 +1,6 @@
-# [Project X] Phases
+# @fnet/form-chat Phases
 
-This document outlines the organic phased growth of [Project X]. Each phase represents a specific milestone in the development process.
+This document outlines the organic phased growth of @fnet/form-chat. Each phase represents a specific milestone in the development process.
 
 ## Available Phases
 

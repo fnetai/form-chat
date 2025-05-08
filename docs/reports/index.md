@@ -1,6 +1,6 @@
-# [Project X] Reports
+# @fnet/form-chat Reports
 
-This section contains various types of reports related to [Project X], including project status, code quality, implementation reviews, security assessments, performance metrics, and other evaluation results.
+This section contains various types of reports related to @fnet/form-chat, including project status, code quality, implementation reviews, security assessments, performance metrics, and other evaluation results.
 
 ## Available Reports
 

@@ -56,25 +56,13 @@ The `chat` property is an object that contains the core configuration for the ch
 | `showThinking` | boolean | `true` | Determines if thinking content should be displayed by default |
 | `debug` | boolean | `false` | Enables debug mode to display the thinking toggle and additional information |
 | `streamProtocol` | string | `"text"` | Protocol used for streaming data from the server (`"text"`, `"json"`, or `"sse"`) |
+| `headers` | object | - | Custom headers to be passed to the API endpoint, useful for authorization |
 | `initialInput` | string | `""` | Initial input text to prefill in the chat input field |
 | `initialMessages` | array | `[]` | Pre-populated messages to display when the chat interface loads |
 | `onResponse` | function | - | Callback function to handle API responses |
 | `onToolCall` | function | - | Callback function invoked when a tool call is triggered |
 | `onFinish` | function | - | Callback function to handle the completion of a chat session |
 | `onError` | function | - | Callback function to handle errors during chat interactions |
-
-### Layout Configuration
-
-The component also accepts these layout configuration properties:
-
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `title` | string | - | Title displayed at the top of the chat interface |
-| `description` | string | - | Description text displayed below the title |
-| `progress` | boolean | `false` | Whether to show a progress indicator in the interface |
-| `controls` | array | - | Control buttons to display in the interface |
-| `contentFlexGrow` | number | `1` | Flex grow value for the content area |
-| `contentOverflow` | string | `"hidden"` | Overflow behavior for the content area |
 
 ## Examples
 
@@ -146,29 +134,27 @@ export const DebugChat = () => {
 };
 ```
 
-### Layout Customization
+### Authorization Headers
 
-Customize the layout of the chat interface:
+Add custom headers for API authorization:
 
 ```jsx
 import React from 'react';
 import Chat from '@fnet/form-chat';
 
-export const CustomLayoutChat = () => {
+export const AuthorizedChat = () => {
+  // You can get the token from your authentication system
+  const authToken = "your-auth-token";
+
   return (
     <Chat
       chat={{
         api: "https://api.example.com/chat",
+        headers: {
+          "Authorization": `Bearer ${authToken}`,
+          "X-API-Key": "your-api-key"
+        }
       }}
-      title="Customer Support"
-      description="How can we help you today?"
-      contentFlexGrow={2}
-      contentOverflow="auto"
-      progress={true}
-      controls={[
-        { title: "Clear Chat", action: "clearChat" },
-        { title: "Settings", action: "openSettings" }
-      ]}
     />
   );
 };

@@ -4,6 +4,6 @@ This section contains outputs of Knowledge Phases with detailed research finding
 
 ## Available Research Documents
 
-- **[Research 001 - Puppet-Page Integration](./puppet-page-integration.md)** - Research on puppet-page CLI tool and its integration with @fnet/form-chat
+- **[Research 001 - Puppet-Page Integration](./research-001-puppet-page-integration.md)** - Research on puppet-page CLI tool and its integration with @fnet/form-chat
 
 *Important: When adding new research documents to this index, follow the format "Research NNN - [Topic]" where NNN is a 3-digit number (001, 002, etc.) that indicates the creation order. This helps track the development sequence of the project.*

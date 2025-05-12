@@ -88,4 +88,4 @@ These improvements enhance the user experience by ensuring text is always readab
 
 ## Related Links
 
-- [Phase 003 - Puppet-Page Attribute Implementation Improvements](./phase-003.md)
+- [Phase 003 - Puppet-Page Attribute Implementation Improvements](./phase-003-puppet-page-attribute-implementation-improvements.md)

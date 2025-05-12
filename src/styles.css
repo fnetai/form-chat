@@ -152,12 +152,12 @@
 }
 
 /* Style for messages with thinking content */
-.fnet-form-chat-style-root [data-has-thinking="true"] {
+/* .fnet-form-chat-style-root [data-has-thinking="true"] {
   position: relative;
-}
+} */
 
 /* Add a subtle indicator for messages that had thinking content */
-.fnet-form-chat-style-root [data-has-thinking="true"]::before {
+/* .fnet-form-chat-style-root [data-has-thinking="true"]::before {
   content: "";
   position: absolute;
   left: -4px;
@@ -166,7 +166,7 @@
   width: 3px;
   background-color: #e3f2fd;
   border-radius: 2px;
-}
+} */
 
 /* Global styles for ReactMarkdown content */
 .fnet-form-chat-style-root .markdown-content {

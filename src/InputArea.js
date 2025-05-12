@@ -7,7 +7,6 @@ const InputContainer = styled(Box)({
   display: "flex",
   gap: "10px",
   padding: "16px 0 0",
-  borderTop: "1px solid #eee",
 });
 
 const InputArea = ({ value, onChange, onSend }) => {

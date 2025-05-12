@@ -20,15 +20,28 @@ A quick guide to debug your application using puppet-page.
    puppet-page --url <url> --port <free-port>
    ```
 
-4. Interact with your application via API:
+4. List available elements with data-puppet-id attributes:
+
+   ```bash
+   # Get all elements with data-puppet-id attributes
+   curl -X GET http://localhost:<port>/api/puppet-elements
+
+   # Common mistake: /api/elements endpoint doesn't exist
+   # Use /api/puppet-elements instead to get data-puppet-id elements
+   ```
+
+5. Interact with your application via API:
 
    ```bash
    # Recommended: Use data-puppet-id dedicated endpoints (most reliable)
-   curl -X POST http://localhost:<port>/api/puppet-click/<data-puppet-id>
+   curl -X POST http://localhost:<port>/api/click/<data-puppet-id>
 
-   curl -X POST http://localhost:<port>/api/puppet-input/<data-puppet-id> \
+   curl -X POST http://localhost:<port>/api/input/<data-puppet-id> \
      -H "Content-Type: application/json" \
      -d '{"text": "some text"}'
+
+   # Get text content from elements
+   curl -X GET http://localhost:<port>/api/text/<data-puppet-id>
 
    # Alternative methods (if needed)
    curl -X POST http://localhost:<port>/api/click/<element-id>

@@ -25,7 +25,8 @@ The testing process followed the steps outlined in [Guide 001 - Debugging with P
    - Launched puppet-page with the application URL and free port
 
 2. **Element Discovery**
-   - Used the `/api/puppet-elements` endpoint to identify key interactive elements
+   - Initially attempted to use a non-existent `/api/elements` endpoint (common mistake)
+   - Correctly used the `/api/puppet-elements` endpoint to identify key interactive elements
    - Verified the presence of essential data-puppet-id attributes:
      - `chat-container`
      - `messages-container`
@@ -101,6 +102,11 @@ A multi-turn conversation about finance factoring systems was conducted to test 
    - Create script templates for common test scenarios
    - Implement automated test suites using puppet-page API
    - Develop CI/CD integration for continuous testing
+
+4. **Improve Documentation**
+   - Clearly document the correct endpoints to use (e.g., `/api/puppet-elements` instead of `/api/elements`)
+   - Create a cheat sheet of the most commonly used puppet-page commands
+   - Include troubleshooting tips based on real testing experiences
 
 ## Related Links
 

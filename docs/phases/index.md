@@ -9,5 +9,6 @@ This document outlines the organic phased growth of @fnet/form-chat. Each phase 
 - **[Phase 003 - Puppet-Page Attribute Implementation Improvements](./phase-003-puppet-page-attribute-implementation-improvements.md)** - Implementation of puppet-page attribute improvements
 - **[Phase 004 - Responsive Font Size Optimization](./phase-004-responsive-font-size-optimization.md)** - Optimization of font sizes for different devices and viewing distances
 - **[Phase 005 - Thinking Indicator Redesign](./phase-005-thinking-indicator-redesign.md)** - Redesign of the thinking indicator for a more elegant and minimalist user experience
+- **[Phase 006 - Independent Styling Implementation](./phase-006-independent-styling-implementation.md)** - Implementation of independent styling to prevent style leakage into host applications
 
 *Important: When adding new phases to this index, follow the format "Phase NNN - [Name]" where NNN is a 3-digit number (001, 002, etc.) that indicates the creation order. This helps track the development sequence of the project.*

@@ -4,7 +4,9 @@ This document outlines the organic phased growth of @fnet/form-chat. Each phase 
 
 ## Available Phases
 
-- **[Phase 001: Puppet-Page Integration Research](./phase-001.md)** - Research on puppet-page CLI tool integration with @fnet/form-chat
-- **[Phase 002: Puppet-Page Implementation Analysis](./phase-002.md)** - Analysis of current puppet-page attribute implementation
-- **[Phase 003: Puppet-Page Attribute Implementation Improvements](./phase-003.md)** - Implementation of puppet-page attribute improvements
-- **[Phase 004: Responsive Font Size Optimization](./phase-004.md)** - Optimization of font sizes for different devices and viewing distances
+- **[Phase 001 - Puppet-Page Integration Research](./phase-001.md)** - Research on puppet-page CLI tool integration with @fnet/form-chat
+- **[Phase 002 - Puppet-Page Implementation Analysis](./phase-002.md)** - Analysis of current puppet-page attribute implementation
+- **[Phase 003 - Puppet-Page Attribute Implementation Improvements](./phase-003.md)** - Implementation of puppet-page attribute improvements
+- **[Phase 004 - Responsive Font Size Optimization](./phase-004.md)** - Optimization of font sizes for different devices and viewing distances
+
+*Important: When adding new phases to this index, follow the format "Phase NNN - [Name]" where NNN is a 3-digit number (001, 002, etc.) that indicates the creation order. This helps track the development sequence of the project.*

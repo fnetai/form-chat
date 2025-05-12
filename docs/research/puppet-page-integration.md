@@ -1,4 +1,4 @@
-# Research: Puppet-Page Integration
+# Research 001 - Puppet-Page Integration
 
 ## Overview
 
@@ -201,4 +201,4 @@ curl -X GET http://localhost:8080/api/text/message-item?selector=".thinking-cont
 
 ## Related Links
 
-- [Phase 001: Puppet-Page Integration Research](../phases/phase-001.md)
+- [Phase 001 - Puppet-Page Integration Research](../phases/phase-001.md)

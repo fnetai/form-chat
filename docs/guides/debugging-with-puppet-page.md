@@ -1,4 +1,4 @@
-# Debugging with Puppet-Page CLI Tool
+# Guide 001 - Debugging with Puppet-Page CLI Tool
 
 A quick guide to debug your application using puppet-page.
 

@@ -1,4 +1,4 @@
-# Phase 002: Puppet-Page Implementation Analysis
+# Phase 002 - Puppet-Page Implementation Analysis
 
 ## Objective
 
@@ -41,7 +41,7 @@ This analysis phase examined the current implementation of puppet-page attribute
 - Some components could benefit from more specific or additional attributes
 - The implementation could be enhanced with more comprehensive tagging
 
-Link to detailed report document: [Puppet-Page Implementation Analysis](../reports/puppet-page-implementation-analysis.md)
+Link to detailed report document: [Report 001 - Puppet-Page Implementation Analysis](../reports/puppet-page-implementation-analysis.md)
 
 ### Recommendations for improvement
 
@@ -54,4 +54,4 @@ Link to detailed report document: [Puppet-Page Implementation Analysis](../repor
 
 ## Related Links
 
-- [Research: Puppet-Page Integration](../research/puppet-page-integration.md)
+- [Research 001 - Puppet-Page Integration](../research/puppet-page-integration.md)

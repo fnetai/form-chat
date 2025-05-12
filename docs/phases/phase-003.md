@@ -1,4 +1,4 @@
-# Phase 003: Puppet-Page Attribute Implementation Improvements
+# Phase 003 - Puppet-Page Attribute Implementation Improvements
 
 ## Objective
 
@@ -83,6 +83,6 @@ These improvements enhance the testability and automation capabilities of the @f
 
 ## Related Links
 
-- [Phase 001: Puppet-Page Integration Research](./phase-001.md)
-- [Phase 002: Puppet-Page Implementation Analysis](./phase-002.md)
-- [Research: Puppet-Page Integration](../research/puppet-page-integration.md)
+- [Phase 001 - Puppet-Page Integration Research](./phase-001.md)
+- [Phase 002 - Puppet-Page Implementation Analysis](./phase-002.md)
+- [Research 001 - Puppet-Page Integration](../research/puppet-page-integration.md)

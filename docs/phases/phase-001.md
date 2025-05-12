@@ -1,4 +1,4 @@
-# Phase 001: Puppet-Page Integration Research
+# Phase 001 - Puppet-Page Integration Research
 
 ## Objective
 
@@ -41,7 +41,7 @@ This research phase explored the puppet-page CLI tool and its potential integrat
 - Early integration of puppet-page considerations can significantly improve testability
 - Implementing data-puppet-id, data-puppet-tags, and data-puppet-selector attributes is recommended
 
-Link to detailed research document: [Puppet-Page Integration](../research/puppet-page-integration.md)
+Link to detailed research document: [Research 001 - Puppet-Page Integration](../research/puppet-page-integration.md)
 
 ### Recommendations for implementation
 
@@ -53,4 +53,4 @@ Link to detailed research document: [Puppet-Page Integration](../research/puppet
 
 ## Related Links
 
-- [Research: Puppet-Page Integration](../research/puppet-page-integration.md)
+- [Research 001 - Puppet-Page Integration](../research/puppet-page-integration.md)

@@ -46,11 +46,13 @@ Integrating puppet-page considerations early in the development of @fnet/form-ch
 Puppet-page provides special support for HTML elements with `data-puppet-*` attributes:
 
 1. **data-puppet-id**: Uniquely identifies elements on the page.
+
    ```html
    <button data-puppet-id="submit-button" class="btn btn-primary">Submit</button>
    ```
 
 2. **data-puppet-selector**: Specifies a CSS selector to find a child element within the element that has the data-puppet-id attribute.
+
    ```html
    <div data-puppet-id="user-card" data-puppet-selector=".user-name">
      <span class="user-name">John Doe</span>
@@ -59,6 +61,7 @@ Puppet-page provides special support for HTML elements with `data-puppet-*` attr
    ```
 
 3. **data-puppet-tags**: Assigns multiple tags to an element for categorization.
+
    ```html
    <button data-puppet-id="save-button" data-puppet-tags="button primary form-action">Save</button>
    ```

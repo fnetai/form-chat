@@ -23,14 +23,26 @@ A quick guide to debug your application using puppet-page.
 4. Interact with your application via API:
 
    ```bash
-   # Click an element
+   # Recommended: Use data-puppet-id dedicated endpoints (most reliable)
+   curl -X POST http://localhost:<port>/api/puppet-click/<data-puppet-id>
+
+   curl -X POST http://localhost:<port>/api/puppet-input/<data-puppet-id> \
+     -H "Content-Type: application/json" \
+     -d '{"text": "some text"}'
+
+   # Alternative methods (if needed)
    curl -X POST http://localhost:<port>/api/click/<element-id>
 
-   # Input text
    curl -X POST http://localhost:<port>/api/input/<element-id> \
      -H "Content-Type: application/json" \
      -d '{"text": "some text"}'
    ```
+
+## Best Practices
+
+- Always prioritize using the data-puppet-id dedicated endpoints as they work most reliably
+- Add data-puppet-id attributes to key interactive elements in your application
+- Keep puppet-page specific details in your application code minimal
 
 ## Need More Details?
 

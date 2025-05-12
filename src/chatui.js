@@ -4,7 +4,6 @@ import { Box } from "@mui/material";
 import MessagesContainer from "./messages/MessagesContainer";
 import MessageRenderer from "./messages/MessageRenderer";
 import InputArea from "./InputArea";
-import ThinkingIndicator from "./messages/ThinkingIndicator";
 import DebugToggle from "./messages/DebugToggle";
 import { useChat } from "@ai-sdk/react";
 import { isThinking, processStreamingMessage } from "./utils/messageProcessor";
@@ -165,10 +164,8 @@ const ChatUI = (props) => {
           );
         })}
 
-        {/* Show thinking indicator when AI is in thinking state */}
-        {isThinkingActive && showThinking && (
-          <ThinkingIndicator visible={true} />
-        )}
+        {/* Thinking indicator is now integrated into the message flow,
+            so we don't need a separate component here */}
 
         {/* Show loading indicator when waiting for AI response */}
         {isLoading && !isThinkingActive && (

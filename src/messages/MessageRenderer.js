@@ -27,6 +27,7 @@ const MessageRenderer = ({ message, index, options = {} }) => {
         content={message.content}
         messageIndex={index}
         options={options}
+        message={message}
       />
     </div>
   );

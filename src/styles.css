@@ -111,6 +111,44 @@
   animation: fadeIn 0.3s ease-in-out;
 }
 
+/* Styling for the AI thinking bubble */
+.ai-thinking-bubble {
+  transition: all 0.3s ease-in-out;
+}
+
+/* More subtle and elegant thinking indicator */
+.ai-thinking-bubble .thinking-indicator,
+.thinking-indicator-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+}
+
+.ai-thinking-bubble .thinking-indicator span,
+.thinking-indicator-inline span {
+  height: 6px;
+  width: 6px;
+  margin: 0 2px;
+  background-color: #3f51b5;
+  border-radius: 50%;
+  display: inline-block;
+  opacity: 0.6;
+}
+
+/* Inline thinking indicator animation */
+.thinking-indicator-inline span:nth-child(1) {
+  animation: bounce 1s infinite;
+}
+
+.thinking-indicator-inline span:nth-child(2) {
+  animation: bounce 1s infinite 0.2s;
+}
+
+.thinking-indicator-inline span:nth-child(3) {
+  animation: bounce 1s infinite 0.4s;
+}
+
 /* Style for messages with thinking content */
 [data-has-thinking="true"] {
   position: relative;

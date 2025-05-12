@@ -4,6 +4,7 @@ This section contains various types of reports related to @fnet/form-chat, inclu
 
 ## Available Reports
 
-- **[Puppet-Page Implementation Analysis](./puppet-page-implementation-analysis.md)** - Analysis of puppet-page attribute usage in @fnet/form-chat
-- **[Responsive Font Size Implementation](./responsive-font-size-implementation.md)** - Implementation of responsive font sizes for different devices and viewing distances
-- **[Markdown Font Size Fix](./markdown-font-size-fix.md)** - Fix for inconsistent font sizes between user and AI messages
+- **[YOUR_FIRST_REPORT](./replace_this_with_your_first_report.md)** - Brief description of your first report
+...
+
+*Note: This is a template file. Replace the placeholders with actual content relevant to your project. Reports document project status, metrics, and evaluations.*

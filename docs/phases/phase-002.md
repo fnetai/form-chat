@@ -55,4 +55,3 @@ Link to detailed report document: [Puppet-Page Implementation Analysis](../repor
 ## Related Links
 
 - [Research: Puppet-Page Integration](../research/puppet-page-integration.md)
-- [Report: Puppet-Page Implementation Analysis](../reports/puppet-page-implementation-analysis.md)

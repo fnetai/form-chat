@@ -6,8 +6,10 @@ import './styles.css';
 
 export default ({ chat, ...props } = {}) => {
   return (
-    <Layout {...props} contentFlexGrow={1} contentOverflow="hidden" >
-      <ChatUI {...chat} />
-    </Layout>
+    <div className="fnet-form-chat-style-root">
+      <Layout {...props} contentFlexGrow={1} contentOverflow="hidden" >
+        <ChatUI {...chat} />
+      </Layout>
+    </div>
   );
 }

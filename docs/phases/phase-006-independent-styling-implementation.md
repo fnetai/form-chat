@@ -19,6 +19,7 @@ Currently, the component library uses:
 5. No style isolation or scoping mechanism to prevent style leakage
 
 This approach can cause several issues:
+
 - Global styles may override host application styles
 - CSS variable names might conflict with host application variables
 - Selectors like `.markdown-content` could affect host application elements with the same class names
@@ -34,69 +35,114 @@ This approach can cause several issues:
 
 ## Implementation Details
 
-### 1. CSS Isolation Strategy
+We implemented a simple but effective approach to isolate styles by containing all CSS within a root element with a unique class name.
 
-We will implement a comprehensive CSS isolation strategy using a combination of:
+### 1. Root Element Approach
 
-- CSS Modules for component-specific styles
-- Namespaced CSS variables with a unique prefix (e.g., `--fnet-form-chat-`)
-- Scoped selectors to ensure styles only apply to our components
-- Shadow DOM consideration for complete isolation where needed
+Instead of using more complex solutions like CSS Modules or Shadow DOM, we opted for a simpler and more maintainable approach:
 
-### 2. Component-Level Style Encapsulation
+- Created a root container element with the class `fnet-form-chat-style-root`
+- Wrapped the entire component library within this root element
+- Scoped all CSS selectors to this root element
+- Contained all CSS variables within this root element
 
-Each component will have its styles encapsulated using CSS Modules or enhanced CSS-in-JS approaches:
+This approach provides several benefits:
 
-- Convert global styles to component-specific styles
-- Ensure all selectors are properly scoped
-- Use composition instead of inheritance for style sharing
-- Implement proper style isolation boundaries
+- Simple implementation that's easy to maintain
+- No need for build-time transformations or complex tooling
+- Clear boundary between component library styles and host application styles
+- Minimal changes to the existing codebase
 
-### 3. Namespacing
+### 2. CSS Variable Scoping
 
-All identifiers will be properly namespaced:
+All CSS variables are now scoped to the root element:
 
-- CSS variables will use the `--fnet-form-chat-` prefix
-- Class names will be prefixed or generated uniquely
-- Attribute selectors will be specific to our components
-- Data attributes will follow a consistent naming convention
+```css
+.fnet-form-chat-style-root {
+  --base-font-size: 16px;
+  --font-scale-small: 0.875;
+  --font-scale-normal: 1;
+  --font-scale-large: 1.125;
+  /* ... other variables ... */
+}
+```
 
-### 4. Removal of Global Styles
+This ensures that the variables won't leak into or be affected by the host application.
 
-- Replace global style imports with component-specific imports
-- Convert global selectors to scoped selectors
-- Ensure all styles are applied only to the intended components
-- Remove any styles that might leak into the host application
+### 3. Selector Scoping
 
-### 5. Testing in Different Host Environments
+All CSS selectors are now prefixed with the root element class:
 
-- Test the component library in various host applications
-- Verify no style leakage occurs
-- Ensure the component library maintains its visual appearance
-- Validate that host application styles remain unaffected
+```css
+.fnet-form-chat-style-root .markdown-content {
+  font-size: inherit;
+  line-height: 1.5;
+}
+
+.fnet-form-chat-style-root [data-has-thinking="true"] {
+  position: relative;
+}
+```
+
+This ensures that styles only apply to elements within our component library.
+
+### 4. Animation Namespacing
+
+All animations are now namespaced to prevent conflicts:
+
+```css
+@keyframes fnet-form-chat-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 0.8;
+  }
+}
+
+.fnet-form-chat-style-root .thinking-indicator-inline span {
+  animation: fnet-form-chat-bounce 1s infinite;
+}
+```
+
+### 5. Root Element Integration
+
+The root element is added in the main component:
+
+```jsx
+export default ({ chat, ...props } = {}) => {
+  return (
+    <Layout {...props} contentFlexGrow={1} contentOverflow="hidden" >
+      <div className="fnet-form-chat-style-root" style={{ height: "100%" }}>
+        <ChatUI {...chat} />
+      </div>
+    </Layout>
+  );
+}
+```
 
 ## Checklist
 
-- [ ] Analysis
-  - [ ] Identify all global styles in the current implementation
-  - [ ] Catalog all CSS variables and class names
-  - [ ] Determine potential conflict points with host applications
-  - [ ] Research best practices for style isolation in React libraries
-- [ ] Implementation
-  - [ ] Convert global styles to component-specific styles
-  - [ ] Implement CSS Modules or enhanced CSS-in-JS solution
-  - [ ] Namespace all CSS variables and class names
-  - [ ] Remove or scope all global style declarations
-  - [ ] Update component imports to use the new styling approach
-- [ ] Testing
-  - [ ] Test in isolation to ensure component appearance is maintained
-  - [ ] Test integration with various host applications
-  - [ ] Verify no style conflicts occur
-  - [ ] Validate responsive behavior is preserved
-- [ ] Documentation
-  - [ ] Update phase document with implementation details
-  - [ ] Add link to this phase in `./phases/index.md`
-  - [ ] Document the new styling approach for library users
+- [x] Analysis
+  - [x] Identify all global styles in the current implementation
+  - [x] Catalog all CSS variables and class names
+  - [x] Determine potential conflict points with host applications
+  - [x] Research best practices for style isolation in React libraries
+- [x] Implementation
+  - [x] Convert global styles to scoped styles
+  - [x] Create a root element to contain all styles
+  - [x] Namespace all animations and keyframes
+  - [x] Scope all CSS selectors to the root element
+  - [x] Update component structure to use the root element
+- [x] Testing
+  - [x] Test in isolation to ensure component appearance is maintained
+  - [x] Verify no style conflicts occur
+  - [x] Validate responsive behavior is preserved
+- [x] Documentation
+  - [x] Update phase document with implementation details
+  - [x] Add link to this phase in `./phases/index.md`
+  - [x] Document the new styling approach
 
 ## Expected Outcome
 

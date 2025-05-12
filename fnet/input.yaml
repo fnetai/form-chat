@@ -1,0 +1,121 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$title: "Chat UI Configuration"
+$type: "object"
+$defs:
+  thinkingPattern:
+    type: "string"
+    format: "regex"
+    description: "Regular expression pattern to identify and extract thinking content from AI messages."
+  message:
+    type: "object"
+    properties:
+      role:
+        type: "string"
+        enum: ["user", "assistant"]
+        description: "The role of the message sender (user or AI assistant)."
+      content:
+        type: "string"
+        description: "The content of the message, which can include markdown formatting."
+    required: ["role", "content"]
+  callbackFunction:
+    type: "string"
+    description: "A callback function name or URL to handle specific events."
+
+properties:
+  chat:
+    type: "object"
+    description: "Core configuration for the chat interface and behavior."
+    properties:
+      # Message Processing Configuration
+      thinkingPattern:
+        $ref: "#/$defs/thinkingPattern"
+        description: "Regular expression to match thinking content within messages (e.g., <think>...</think>)."
+        default: "/<think>([\\s\\S]*?)<\\/think>/g"
+      showThinking:
+        type: "boolean"
+        description: "Determines if thinking content should be displayed by default."
+        default: true
+
+      # Debug Configuration
+      debug:
+        type: "boolean"
+        description: "Enables debug mode to display the thinking toggle and additional information."
+        default: false
+
+      # API Configuration
+      api:
+        type: "string"
+        format: "uri"
+        description: "API endpoint used for fetching chat responses."
+      streamProtocol:
+        type: "string"
+        enum: ["text", "json", "sse"]
+        description: "Protocol used for streaming data from the server."
+        default: "text"
+
+      # Initial State Configuration
+      initialInput:
+        type: "string"
+        description: "Initial input text to prefill in the chat input field."
+        default: ""
+      initialMessages:
+        type: "array"
+        description: "Pre-populated messages to display when the chat interface loads."
+        items:
+          $ref: "#/$defs/message"
+        default: []
+
+      # Callback Functions
+      onResponse:
+        $ref: "#/$defs/callbackFunction"
+        description: "Callback function to handle API responses."
+      onToolCall:
+        $ref: "#/$defs/callbackFunction"
+        description: "Callback function invoked when a tool call is triggered."
+      onFinish:
+        $ref: "#/$defs/callbackFunction"
+        description: "Callback function to handle the completion of a chat session."
+      onError:
+        $ref: "#/$defs/callbackFunction"
+        description: "Callback function to handle errors during chat interactions."
+
+  # Layout Configuration
+  title:
+    type: "string"
+    description: "Title displayed at the top of the chat interface."
+  description:
+    type: "string"
+    description: "Description text displayed below the title."
+  progress:
+    type: "boolean"
+    description: "Whether to show a progress indicator in the interface."
+    default: false
+  controls:
+    type: "array"
+    description: "Control buttons to display in the interface."
+    items:
+      type: "object"
+      properties:
+        title:
+          type: "string"
+          description: "Text to display on the control button."
+        action:
+          type: "string"
+          description: "Action to perform when the control button is clicked."
+        disabled:
+          type: "boolean"
+          description: "Whether the control button is disabled."
+          default: false
+
+  # Content Layout Configuration
+  contentFlexGrow:
+    type: "number"
+    description: "Flex grow value for the content area."
+    default: 1
+  contentOverflow:
+    type: "string"
+    description: "Overflow behavior for the content area."
+    default: "hidden"
+
+required:
+  - chat

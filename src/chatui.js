@@ -42,6 +42,8 @@ const ChatUI = (props) => {
     streamProtocol: props.streamProtocol || "text",
     initialInput: props.initialInput || "",
     initialMessages: props.initialMessages || [],
+    // Pass headers if provided
+    headers: props.headers,
     onResponse: (response) => {
       // Check if the response contains thinking content
       if (response.content && isThinking(response.content)) {
@@ -107,7 +109,9 @@ const ChatUI = (props) => {
 
   const handleSendMessage = () => {
     if (newMessage.trim()) {
-      append({ role: "user", content: newMessage });
+      // Include headers in the append call if they exist
+      const options = props.headers ? { headers: props.headers } : undefined;
+      append({ role: "user", content: newMessage }, options);
       setNewMessage("");
     }
   };

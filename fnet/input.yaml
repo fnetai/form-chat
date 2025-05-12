@@ -52,6 +52,11 @@ properties:
         enum: ["text", "json", "sse"]
         description: "Protocol used for streaming data from the server."
         default: "text"
+      headers:
+        type: "object"
+        description: "Custom headers to be passed to the API endpoint, useful for authorization."
+        additionalProperties:
+          type: "string"
 
       # Initial State Configuration
       initialInput:
@@ -78,44 +83,6 @@ properties:
       onError:
         $ref: "#/$defs/callbackFunction"
         description: "Callback function to handle errors during chat interactions."
-
-  # Layout Configuration
-  title:
-    type: "string"
-    description: "Title displayed at the top of the chat interface."
-  description:
-    type: "string"
-    description: "Description text displayed below the title."
-  progress:
-    type: "boolean"
-    description: "Whether to show a progress indicator in the interface."
-    default: false
-  controls:
-    type: "array"
-    description: "Control buttons to display in the interface."
-    items:
-      type: "object"
-      properties:
-        title:
-          type: "string"
-          description: "Text to display on the control button."
-        action:
-          type: "string"
-          description: "Action to perform when the control button is clicked."
-        disabled:
-          type: "boolean"
-          description: "Whether the control button is disabled."
-          default: false
-
-  # Content Layout Configuration
-  contentFlexGrow:
-    type: "number"
-    description: "Flex grow value for the content area."
-    default: 1
-  contentOverflow:
-    type: "string"
-    description: "Overflow behavior for the content area."
-    default: "hidden"
 
 required:
   - chat

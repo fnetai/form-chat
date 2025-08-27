@@ -2,6 +2,7 @@ import React from "react";
 import MessageBubble from "./MessageBubble";
 import { IoSparkles } from "react-icons/io5";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { processMessage } from "../utils/messageProcessor";
 
 const AIMessage = ({ content, options = {}, message }) => {
@@ -27,7 +28,10 @@ const AIMessage = ({ content, options = {}, message }) => {
           <span></span>
         </div>
       ) : (
-        <ReactMarkdown className="markdown-content">
+        <ReactMarkdown
+          className="markdown-content"
+          remarkPlugins={[remarkGfm]}
+        >
           {processedContent}
         </ReactMarkdown>
       )}

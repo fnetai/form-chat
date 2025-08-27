@@ -190,7 +190,10 @@
 .fnet-form-chat-style-root .markdown-content li,
 .fnet-form-chat-style-root .markdown-content blockquote,
 .fnet-form-chat-style-root .markdown-content pre,
-.fnet-form-chat-style-root .markdown-content code {
+.fnet-form-chat-style-root .markdown-content code,
+.fnet-form-chat-style-root .markdown-content table,
+.fnet-form-chat-style-root .markdown-content th,
+.fnet-form-chat-style-root .markdown-content td {
   font-size: inherit !important;
   margin: 0.5em 0;
 }
@@ -293,5 +296,33 @@
   font-size: inherit;
   margin: 0.5em 0;
   padding-left: 0.5em;
-  border-left: 3px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Table styles for markdown content */
+.fnet-form-chat-style-root .markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  font-size: inherit;
+}
+
+.fnet-form-chat-style-root .markdown-content th,
+.fnet-form-chat-style-root .markdown-content td {
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: inherit;
+}
+
+.fnet-form-chat-style-root .markdown-content th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+}
+
+.fnet-form-chat-style-root .markdown-content tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.fnet-form-chat-style-root .markdown-content tr:hover {
+  background-color: #f0f0f0;
 }

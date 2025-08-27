@@ -32,6 +32,7 @@ export default function App() {
         api: "http://localhost:8080/api/chat3",
         // Enable debug mode to show thinking content toggle
         // debug: debugMode,
+        streamProtocol: "text",
         initialMessages: [
           // { role: "user", content: "Hello" },
           // { role: "assistant", content: "Hi there! How can I help you today?" },

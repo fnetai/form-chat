@@ -17,6 +17,8 @@
   --message-font-size: var(--font-size-normal);
 
   height: 100%;
+  box-sizing: border-box;
+  padding: 10px;
 }
 
 /* Media queries for responsive font sizes */

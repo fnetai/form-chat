@@ -4,7 +4,6 @@ import { Box } from "@mui/material";
 import MessagesContainer from "./messages/MessagesContainer";
 import MessageRenderer from "./messages/MessageRenderer";
 import InputArea from "./InputArea";
-import DebugToggle from "./messages/DebugToggle";
 import { useChat } from "@ai-sdk/react";
 import { isThinking, processStreamingMessage } from "./utils/messageProcessor";
 
@@ -38,8 +37,9 @@ const ChatUI = (props) => {
   };
 
   const { messages, setInput, append, isLoading } = useChat({
+    
     api: props.api,
-    streamProtocol: props.streamProtocol || "text",
+    streamProtocol: Reflect.has(props, 'streamProtocol') ? props.streamProtocol : undefined,
     initialInput: props.initialInput || "",
     initialMessages: props.initialMessages || [],
     // Pass headers if provided
@@ -68,6 +68,8 @@ const ChatUI = (props) => {
     },
     onError: props.onError,
   });
+
+  console.log(messages);
 
   // Process messages when they change
   useEffect(() => {
@@ -127,18 +129,9 @@ const ChatUI = (props) => {
 
   return (
     <ChatContainer
-        data-puppet-id="chat-container"
-        data-thinking={isThinkingActive ? "true" : "false"}
-      >
-      {/* Debug toggle for showing/hiding thinking content */}
-      {debugMode && (
-        <DebugToggle
-          showThinking={showThinkingContent}
-          onToggle={() => setShowThinkingContent(!showThinkingContent)}
-          visible={true}
-        />
-      )}
-
+      data-puppet-id="chat-container"
+      data-thinking={isThinkingActive ? "true" : "false"}
+    >
       <MessagesContainer
         id="messages-container"
         className="messages-container"

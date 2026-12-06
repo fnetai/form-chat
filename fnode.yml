@@ -2,7 +2,7 @@ name: form-chat
 
 ai::name: "@fnet/form-chat"
 
-s::repo.url: https://gitlab.com/fnetai/form-chat.git
+s::repo.url: https://github.com/fnetai/form-chat.git
 
 features:
   cli: false

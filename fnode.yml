@@ -5,6 +5,7 @@ ai::name: "@fnet/form-chat"
 s::repo.url: https://github.com/fnetai/form-chat.git
 
 features:
+  s::runtime.type: bun
   cli: false
   css: true
   app: false
